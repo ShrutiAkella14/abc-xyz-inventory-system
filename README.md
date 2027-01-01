@@ -6,6 +6,8 @@ ABC-XYZ sorts products by how much money they bring in (ABC) and how steady thei
 
 **Answer: not in this simulation.** With the same share of items served (95%), ABC-XYZ cost **6.2% more** than one safety setting for every product. It also cost more in all 11 scenarios I tested.
 
+**[Try the app online](https://shruti-inventory.streamlit.app)**
+
 ![Result of the race](docs/charts/4_the_race.png)
 
 All costs are simulated and depend on my assumptions. They are not savings.
@@ -34,7 +36,7 @@ It was the cheapest plan in practice and the most expensive in the test. Its nin
 
 Nine of ten requirements have passed. The last one, a screen that first-time users can read within a minute, is built and waiting for a try-out with three people.
 
-## Try the app
+## Run the app on your own computer
 
 Needs Python 3.12. These commands are for Windows.
 

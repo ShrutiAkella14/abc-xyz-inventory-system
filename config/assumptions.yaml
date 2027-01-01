@@ -1,0 +1,8 @@
+# ASSUMPTIONS: our own guesses, not facts from the shop's data.
+# Phase 8 tests what happens if they are wrong (REQ-08).
+lead_time_weeks: 2         # wait for a delivery
+review_weeks: 1            # we check the shelf once a week
+unit_cost_share: 0.60      # the shop pays 60% of the selling price
+order_cost_gbp: 5.0        # cost of placing one order for one product
+holding_rate_per_year: 0.25  # cost of keeping stock: 25% of its value a year
+max_order_weeks: 26        # never order more than half a year of sales at once

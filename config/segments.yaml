@@ -1,0 +1,8 @@
+# Where we draw the lines between the letters.
+abc:
+  a_share: 0.80   # A: biggest products, until 80% of the money
+  b_share: 0.95   # B: the next ones, until 95%. C: the rest
+xyz:
+  x_max_cv: 1.0   # X: steady, CV up to 1
+  y_max_cv: 2.0   # Y: in between, CV up to 2. Z: above 2
+  min_weeks: 13   # Less history than this: Z, because we can't judge it

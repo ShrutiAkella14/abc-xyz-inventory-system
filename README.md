@@ -30,6 +30,7 @@ I later found a weakness: the practice round used product groups and forecast er
 
 | Document | What it shows |
 | --- | --- |
+| [Old notebook review](docs/0_old_notebook_review.md) | What was wrong in the course version and what changed |
 | [Requirements](docs/1_requirements.md) | Objective tree and 10 requirements with targets |
 | [Design](docs/2_design.md) | System diagram, V-model and FMEA |
 | [Results](docs/3_results.md) | All results, charts and limitations |

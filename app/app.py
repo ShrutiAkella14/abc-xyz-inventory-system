@@ -50,7 +50,8 @@ with tab_order:
 with tab_race:
     base = race.loc[race["plan"] == "One dial", "total"].iloc[0]
     extra = race.loc[race["plan"] == "ABC-XYZ", "total"].iloc[0] / base - 1
-    st.subheader(f"ABC-XYZ cost {abs(extra):.1%} {'more' if extra > 0 else 'less'} than one simple rule")
+    st.subheader(f"In the main test, ABC-XYZ cost {abs(extra):.1%} {'more' if extra > 0 else 'less'} than one simple rule")
+    st.write("The exact gap is uncertain: a stricter extra check gave anything from 0.6% less to 37.8% more.")
     st.write("Five plans ran the same pretend shop for a year. Every plan served 95% of the items customers wanted.")
     table = pd.DataFrame({
         "Plan": race["plan"],

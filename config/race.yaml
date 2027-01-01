@@ -1,0 +1,5 @@
+# THE RULES OF THE RACE. Written and saved before year 2 was opened.
+target_fill_rate: 0.95      # every plan must serve 95% of the items customers want
+max_gap: 0.005              # fill rates may differ by at most 0.5 points (REQ-07)
+draw_if_within: 0.01        # costs within 1% of each other count as a draw
+practice_first_week: 27     # plans practise on weeks 27 to 52 of year 1

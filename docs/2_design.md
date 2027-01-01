@@ -1,34 +1,34 @@
-\# Design
+# Design
 
-\## How the parts fit together
+## How the parts fit together
 
 ```mermaid
 flowchart TD
-&#x20;   A\["1 Clean the sales data"] -->|year 1| B\["2 Sort: ABC-XYZ"]
-&#x20;   A -->|year 1| C\["3 Group: K-Means"]
-&#x20;   A -->|year 1| D\["4 Forecast"]
-&#x20;   B --> E\["5 Plan: when and how much to order"]
-&#x20;   C --> E
-&#x20;   D --> E
-&#x20;   E --> F\["6 Test: simulated shop"]
-&#x20;   A -->|year 2 only goes here| F
-&#x20;   F --> G\["7 Show the manager"]
-&#x20;   E --> G
+    A["1 Clean the sales data"] -->|year 1| B["2 Sort: ABC-XYZ"]
+    A -->|year 1| C["3 Group: K-Means"]
+    A -->|year 1| D["4 Forecast"]
+    B --> E["5 Plan: when and how much to order"]
+    C --> E
+    D --> E
+    E --> F["6 Test: simulated shop"]
+    A -->|year 2 only goes here| F
+    F --> G["7 Show the manager"]
+    E --> G
 ```
 
-\## What each part hands over
+## What each part hands over
 
 | Part | Gets | Hands over | Code |
 | --- | --- | --- | --- |
-| 1 Clean | Raw sales rows | Clean rows; rejected rows with reasons | `load\_raw.py`, `clean\_data.py` |
-| 2 Sort | Year 1 weekly sales | Two letters per product | `make\_weekly.py`, `make\_numbers.py`, `make\_letters.py` |
-| 3 Group | Money, items per week, CV | One group number per product | `make\_groups.py` |
-| 4 Forecast | Year 1 weekly sales | Guess per week and usual miss | `backtest.py`, `usual\_miss.py` |
+| 1 Clean | Raw sales rows | Clean rows; rejected rows with reasons | `load_raw.py`, `clean_data.py` |
+| 2 Sort | Year 1 weekly sales | Two letters per product | `make_weekly.py`, `make_numbers.py`, `make_letters.py` |
+| 3 Group | Money, items per week, CV | One group number per product | `make_groups.py` |
+| 4 Forecast | Year 1 weekly sales | Guess per week and usual miss | `backtest.py`, `usual_miss.py` |
 | 5 Plan | Letters, groups, forecast, assumptions | Reorder point and order quantity | `policy.py`, `plans.py` |
 | 6 Test | Plans, year 2 sales, assumptions | Simulated cost and fill rate | `shop.py`, `race.py`, `sensitivity.py` |
 | 7 Show | Results of parts 5 and 6 | Screen and Excel file | Phase 10 |
 
-\## V-model
+## V-model
 
 Each plan on the left has a matching check on the right.
 
@@ -39,7 +39,7 @@ Each plan on the left has a matching check on the right.
 | 7 parts and what they pass on | Checks inside each script, such as "no rows lost" |
 | Single rules, such as the reorder point | Automated tests in `tests/` |
 
-\## FMEA: what could go wrong
+## FMEA: what could go wrong
 
 Ratings are judgements. F-01 to F-10 were written before building. F-11 to F-13 were found while building.
 

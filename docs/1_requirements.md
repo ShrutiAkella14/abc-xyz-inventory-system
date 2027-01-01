@@ -1,33 +1,33 @@
-\# Requirements
+# Requirements
 
-\*\*Question:\*\* does ABC-XYZ segmentation lead to lower inventory cost than simpler policies at the same fill rate?
+**Question:** does ABC-XYZ segmentation lead to lower inventory cost than simpler policies at the same fill rate?
 
 These requirements and targets were written before any code was built. They were added to GitHub later, with the results.
 
-\## Objective tree
+## Objective tree
 
 Read down to ask "how?" and up to ask "why?"
 
 ```mermaid
 flowchart TD
-&#x20;   G\["Find out if ABC-XYZ lowers inventory cost at the same fill rate"]
-&#x20;   G --> T\["1. Trust the data"]
-&#x20;   G --> P\["2. Make good order plans"]
-&#x20;   G --> C\["3. Compare the plans fairly"]
-&#x20;   G --> U\["4. Make the answer usable"]
-&#x20;   T --> R1\["REQ-01 Clean, lose nothing secretly"]
-&#x20;   T --> R2\["REQ-02 No peeking at year 2"]
-&#x20;   T --> R9\["REQ-09 Same result every run"]
-&#x20;   P --> R3\["REQ-03 Letters for every product"]
-&#x20;   P --> R4\["REQ-04 Stable groups"]
-&#x20;   P --> R5\["REQ-05 Forecast beats the lazy guess"]
-&#x20;   P --> R6\["REQ-06 Correct reorder point"]
-&#x20;   C --> R7\["REQ-07 Same fill rate first"]
-&#x20;   C --> R8\["REQ-08 Test the assumptions"]
-&#x20;   U --> R10\["REQ-10 Clear screen for a shop manager"]
+    G["Find out if ABC-XYZ lowers inventory cost at the same fill rate"]
+    G --> T["1. Trust the data"]
+    G --> P["2. Make good order plans"]
+    G --> C["3. Compare the plans fairly"]
+    G --> U["4. Make the answer usable"]
+    T --> R1["REQ-01 Clean, lose nothing secretly"]
+    T --> R2["REQ-02 No peeking at year 2"]
+    T --> R9["REQ-09 Same result every run"]
+    P --> R3["REQ-03 Letters for every product"]
+    P --> R4["REQ-04 Stable groups"]
+    P --> R5["REQ-05 Forecast beats the lazy guess"]
+    P --> R6["REQ-06 Correct reorder point"]
+    C --> R7["REQ-07 Same fill rate first"]
+    C --> R8["REQ-08 Test the assumptions"]
+    U --> R10["REQ-10 Clear screen for a shop manager"]
 ```
 
-\## The 10 requirements
+## The 10 requirements
 
 | ID | What the system must do | Target | How we check |
 | --- | --- | --- | --- |

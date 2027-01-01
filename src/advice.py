@@ -39,3 +39,4 @@ if __name__ == "__main__":
     advice = order_advice()
     print(f"Products: {len(advice):,}   Dial: {ONE_DIAL}   Missing values: {advice.isna().sum().sum()}")
     print(advice.head(5).to_string(index=False))
+    advice.to_csv(DATABASE.parents[2] / "results" / "order_advice.csv", index=False)

@@ -1,2 +1,66 @@
-# abc-xyz-inventory-system
-ABC-XYZ inventory segmentation, forecasting and policy simulation, built and verified with systems engineering methods
+# Does ABC-XYZ lower inventory cost?
+
+![tests](https://github.com/ShrutiAkella14/abc-xyz-inventory-system/actions/workflows/tests.yml/badge.svg)
+
+ABC-XYZ sorts products by how much money they bring in (ABC) and how steady their sales are (XYZ). It is often used to decide how much stock to keep. I tested whether it really costs less than simpler rules.
+
+**Answer: not in this simulation.** With the same share of items served (95%), ABC-XYZ cost **6.2% more** than one safety setting for every product. It also cost more in all 11 scenarios I tested.
+
+![Result of the race](docs/charts/4_the_race.png)
+
+All costs are simulated and depend on my assumptions. They are not savings.
+
+## What I did
+
+1. **Cleaned** 1,067,371 rows of real sales from a UK online shop. Every rejected row has a reason.
+2. **Sorted** 4,060 products with ABC-XYZ and compared three clustering methods.
+3. **Tested** six forecasting methods. A simple 13-week average had the smallest misses.
+4. **Built** ordering rules: when to order, and how much.
+5. **Raced** five plans in a simulated shop, using a second year of sales that the plans had never seen. The race rules were saved before that year was opened.
+
+## Why ABC-XYZ lost
+
+It was the cheapest plan in practice and the most expensive in the test. Its nine settings fitted the past closely but did not carry over to the next year, which fits overfitting. When it was allowed to learn from the test year itself, it cost 10.2% less than one setting, so the groups could help if the right settings were known.
+
+## Proof
+
+| Document | What it shows |
+| --- | --- |
+| [Requirements](docs/1_requirements.md) | Objective tree and 10 requirements with targets |
+| [Design](docs/2_design.md) | System diagram, V-model and FMEA |
+| [Results](docs/3_results.md) | All results, charts and limitations |
+| [Proof table](docs/4_proof.md) | Every requirement linked to its check |
+| [Excel report](results/inventory_report.xlsx) | Order advice for 4,060 products with live formulas |
+
+Nine of ten requirements have passed. The last one, a screen that first-time users can read within a minute, is built and waiting for a try-out with three people.
+
+## Try the app
+
+Needs Python 3.12. These commands are for Windows.
+
+    python -m venv .venv
+    .venv\Scripts\python -m pip install -r requirements.txt
+    .venv\Scripts\python -m streamlit run app\app.py
+
+## Run everything again
+
+Download [Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii), put `online_retail_II.xlsx` in `data\raw`, create the folder `data\processed`, and run these files from `src` in this order:
+
+`load_raw`, `clean_data`, `make_weekly`, `make_numbers`, `make_letters`, `make_groups`, `usual_miss`, `practice`, `race`, `sensitivity`, `charts`, `verify`, `advice`, `make_excel`
+
+## Main limitations
+
+- Delivery time, unit cost, order cost and holding rate are assumptions. They are in `config/assumptions.yaml`.
+- The cost-based plan had the lowest stock cost but missed more sales in money terms.
+- 652 products that were new in the test year were left out (18.8% of items).
+- One shop and one test year. Another shop could give a different answer.
+
+## Tools
+
+Python, DuckDB (SQL), pandas, NumPy, scikit-learn, matplotlib, Streamlit, openpyxl, pytest, GitHub Actions
+
+## Background
+
+This is my independent rebuild of a two-person course project in Systems Design at the University of Florida. All code here is new, and I built it with help from an AI assistant (Claude).
+
+Data: Chen, D. (2012). Online Retail II [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D. License: CC BY 4.0. Rows were removed as described in the results.

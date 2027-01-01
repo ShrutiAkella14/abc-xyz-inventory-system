@@ -26,7 +26,7 @@ flowchart TD
 | 4 Forecast | Year 1 weekly sales | Guess per week and usual miss | `backtest.py`, `usual_miss.py` |
 | 5 Plan | Letters, groups, forecast, assumptions | Reorder point and order quantity | `policy.py`, `plans.py` |
 | 6 Test | Plans, year 2 sales, assumptions | Simulated cost and fill rate | `shop.py`, `race.py`, `sensitivity.py` |
-| 7 Show | Results of parts 5 and 6 | Screen and Excel file | Phase 10 |
+| 7 Show | Results of parts 5 and 6 | Screen and Excel file | `advice.py`, `app/app.py`, `make_excel.py` |
 
 ## V-model
 
@@ -41,7 +41,7 @@ Each plan on the left has a matching check on the right.
 
 ## FMEA: what could go wrong
 
-Ratings are judgements. F-01 to F-10 were written before building. F-11 to F-13 were found while building.
+Ratings are judgements. F-01 to F-10 were written before building. F-11 to F-14 were found while building or reviewing.
 
 | ID | Part | What could go wrong | How bad | How likely | What we did |
 | --- | --- | --- | --- | --- | --- |
@@ -58,3 +58,4 @@ Ratings are judgements. F-01 to F-10 were written before building. F-11 to F-13 
 | F-11 | Clean | 1 to 9 December 2010 is in both Excel tabs | High | Certain | Removed 22,523 repeated rows |
 | F-12 | Plan | Order quantity is smaller than one week of sales | High | Certain | Changed the rule to fill back up to a full level |
 | F-13 | Plan | Products that stopped selling keep being ordered | Medium | High | No orders after 13 weeks without a sale |
+| F-14 | Test | The practice round uses facts from the weeks it practises on | High | Certain | Found after the race. Ran a fair practice and reported that the size of the gap is uncertain |

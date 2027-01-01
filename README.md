@@ -4,7 +4,7 @@
 
 ABC-XYZ sorts products by how much money they bring in (ABC) and how steady their sales are (XYZ). It is often used to decide how much stock to keep. I tested whether it really costs less than simpler rules.
 
-**Answer: not in this simulation.** With the same share of items served (95%), ABC-XYZ cost **6.2% more** than one safety setting for every product. It also cost more in all 11 scenarios I tested.
+**Answer: not in this simulation.** With the same share of items served (95%), ABC-XYZ cost **6.2% more** than one safety setting for every product. It also cost more in the base case and in all 10 changed scenarios. A stricter extra check gave a less certain gap: from 0.6% less (a draw by my 1% rule) to 37.8% more. Unless it had already seen the test year, ABC-XYZ was never more than 1% cheaper.
 
 **[Try the app online](https://shruti-inventory.streamlit.app)**
 
@@ -22,7 +22,9 @@ All costs are simulated and depend on my assumptions. They are not savings.
 
 ## Why ABC-XYZ lost
 
-It was the cheapest plan in practice and the most expensive in the test. Its nine settings fitted the past closely but did not carry over to the next year, which fits overfitting. When it was allowed to learn from the test year itself, it cost 10.2% less than one setting, so the groups could help if the right settings were known.
+It was the cheapest plan in the main practice round and the most expensive in the test. Its nine settings fitted the past closely but did not carry over to the next year, which fits overfitting. When it was allowed to learn from the test year itself, it cost 10.2% less than one setting, so the groups could help if the right settings were known.
+
+I later found a weakness: the practice round used product groups and forecast errors worked out from the whole year, including the weeks it practised on. Year 2 was never used for planning. I ran the practice again with the first 26 weeks only. The size of the gap then depended strongly on how the settings were scaled, so I trust the direction (no clear benefit from ABC-XYZ) more than the exact 6.2%. See [Results](docs/3_results.md).
 
 ## Proof
 
@@ -48,7 +50,7 @@ Needs Python 3.12. These commands are for Windows.
 
 Download [Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii), put `online_retail_II.xlsx` in `data\raw`, create the folder `data\processed`, and run these files from `src` in this order:
 
-`load_raw`, `clean_data`, `make_weekly`, `make_numbers`, `make_letters`, `make_groups`, `usual_miss`, `practice`, `race`, `sensitivity`, `charts`, `verify`, `advice`, `make_excel`
+`load_raw`, `clean_data`, `make_weekly`, `make_numbers`, `make_letters`, `choose_k`, `compare_methods`, `make_groups`, `backtest`, `usual_miss`, `practice`, `race`, `sensitivity`, `fair_practice`, `fair_practice_wide`, `charts`, `verify`, `advice`, `make_excel`
 
 ## Main limitations
 
